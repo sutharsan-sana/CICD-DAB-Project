@@ -1,6 +1,3 @@
-# This is a Declarative Automation Bundle definition for dab_project.
-# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
-
 bundle:
   name: dab_project
   uuid: 0d435860-61f4-4ecb-836c-5271eb828f8a
@@ -39,12 +36,19 @@ targets:
     workspace:
       host: https://adb-7405608315819596.16.azuredatabricks.net
       profile: TEST
-      root_path: /Workspace/Users/sutharsanan.moorthy@gmail.com/bundle_deployment/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Production/.bundle/${bundle.name}/${bundle.target}
 
     variables:
       catalog: citibike_test
       schema: test
       dev_flag: false
+
+    permissions:
+      - service_principal_name: a2f9cb5c-ab44-468a-896d-36ef6dee4f1f
+        level: CAN_MANAGE
+
+    run_as:
+      service_principal_name: a2f9cb5c-ab44-468a-896d-36ef6dee4f1f
 
   prod:
     mode: production
@@ -52,7 +56,7 @@ targets:
     workspace:
       host: https://adb-7405610285664385.5.azuredatabricks.net
       profile: PROD
-      root_path: /Workspace/Users/sutharsanan.moorthy@gmail.com/bundle_deployment/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Production/.bundle/${bundle.name}/${bundle.target}
 
     variables:
       catalog: citibike_prod
@@ -60,5 +64,8 @@ targets:
       dev_flag: false
 
     permissions:
-      - user_name: sutharsanan.moorthy@gmail.com
+      - service_principal_name: a2f9cb5c-ab44-468a-896d-36ef6dee4f1f
         level: CAN_MANAGE
+
+    run_as:
+      service_principal_name: a2f9cb5c-ab44-468a-896d-36ef6dee4f1f

@@ -12,3 +12,6 @@ scratch/**
 
 **/explorations/**
 **/!explorations/README.md
+
+# Databricks CLI configuration - contains credentials/secrets
+.databrickscfg
