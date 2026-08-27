@@ -1,0 +1,6 @@
+.venv_dbc/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.databricks/

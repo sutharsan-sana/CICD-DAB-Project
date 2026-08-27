@@ -1,0 +1,28 @@
+resources:
+  pipelines:
+    pipeline_citibike_etl_pipeline:
+      name: citibike_etl_pipeline
+
+      catalog: "${var.catalog}"
+      schema: default
+
+      configuration:
+        catalog: "${var.catalog}"
+
+      development: "${var.dev_flag}"
+      photon: true
+      serverless: true
+      channel: CURRENT
+
+      libraries:
+        - notebook:
+            path: ../../citibike_etl/dlt/01_bronze/01_bronze_citibike.ipynb
+
+        - notebook:
+            path: ../../citibike_etl/dlt/02_silver/02_silver_citibike.ipynb
+
+        - notebook:
+            path: ../../citibike_etl/dlt/03_gold/03_gold_citibike_daily_ride_summary.ipynb
+
+        - notebook:
+            path: ../../citibike_etl/dlt/03_gold/03_gold_citibike_daily_station_performance.ipynb
