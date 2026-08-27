@@ -5,7 +5,10 @@ __pycache__/
 *.egg-info
 .venv/
 .venv_dbc/
+.venv_pyspark/
+
 scratch/**
 !scratch/README.md
+
 **/explorations/**
 **/!explorations/README.md
