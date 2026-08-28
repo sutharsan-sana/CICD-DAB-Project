@@ -12,6 +12,12 @@ jobs:
   ci_job:
     name: CI Job
     runs-on: ubuntu-latest
+    environment: test
+
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
 
     steps:
       - name: Checkout code
