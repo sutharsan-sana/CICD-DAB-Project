@@ -9,7 +9,7 @@ __pycache__/
 
 scratch/**
 !scratch/README.md
-
+.databrickscfg
 **/explorations/**
 **/!explorations/README.md
 
