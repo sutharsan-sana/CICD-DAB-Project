@@ -10,26 +10,39 @@ jobs:
     name: Deploy to TEST
     runs-on: ubuntu-latest
 
+    # Uses the GitHub Environment named "test"
     environment: test
 
     steps:
+      # 1. Get the repository code
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
+      # 2. Install Python
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # 3. Install Databricks CLI
       - name: Install Databricks CLI
-        run: curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
 
+      # 4. Install Python packaging tools
       - name: Install Dependencies
         working-directory: dab_project
         run: |
-          pip install --upgrade pip
+          python -m pip install --upgrade pip
           pip install setuptools wheel
 
+      # 5. Build the Python wheel
+      - name: Build Python package
+        working-directory: dab_project
+        run: |
+          python setup.py bdist_wheel
+
+      # 6. Configure Databricks authentication
       - name: Configure Databricks
         run: |
           cat <<EOF > ~/.databrickscfg
@@ -38,8 +51,10 @@ jobs:
           azure_tenant_id = ${{ secrets.AZURE_TENANT_ID }}
           azure_client_id = ${{ secrets.AZURE_CLIENT_ID }}
           azure_client_secret = ${{ secrets.AZURE_CLIENT_SECRET }}
+          auth_type = azure-client-secret
           EOF
 
+      # 7. Deploy DAB to TEST
       - name: Deploy to TEST
         working-directory: dab_project
         run: |
